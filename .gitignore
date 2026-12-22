@@ -1,0 +1,30 @@
+# Java / Maven
+backend-spring/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Python
+ai-service/__pycache__/
+ai-service/.pytest_cache/
+ai-service/data/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
