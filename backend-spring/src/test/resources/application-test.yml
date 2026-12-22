@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:claimscope_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: TestSecretKeyForJwtUnitTestsMustBeAtLeast32BytesLong2026!
+    expiration-ms: 3600000
+  ai:
+    base-url: http://localhost:8000
+  cors:
+    allowed-origins: http://localhost:5173
+  rabbit:
+    enabled: false
+    exchange: claims.exchange
+    dlx: claims.dlx
+    triage-request-queue: claims.triage.request.queue
+    triage-request-routing-key: claims.triage.request
+    triage-result-queue: claims.triage.result.queue
+    triage-result-routing-key: claims.triage.result
+    triage-dlq: claims.triage.dlq
