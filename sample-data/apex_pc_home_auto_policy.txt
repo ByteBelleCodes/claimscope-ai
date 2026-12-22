@@ -1,0 +1,42 @@
+SECTION 1 - DECLARATIONS & POLICY OVERVIEW
+==========================================
+- Policy Number: POL-HO-2026-1001 | Combined Homeowners (HO-3) & Personal Auto Policy
+- Carrier: Coastal Shield Mutual Insurance Company | Effective: January 1, 2026 - January 1, 2027
+- Named Insured: Jordan Rivera | Insured Property: 4120 Magnolia Terrace, Jacksonville, FL 32216
+- Dwelling Coverage (Coverage A): $425,000 | Other Structures (Coverage B): $42,500
+- Personal Property (Coverage C): $212,500 | Loss of Use (Coverage D): $85,000
+- Personal Liability (Coverage E): $300,000 | Medical Payments (Coverage F): $5,000
+- Standard All-Perils Deductible: $1,000 | Named Storm / Hurricane Deductible: 2% of Coverage A ($8,500)
+- Personal Auto Liability: $100,000/$300,000/$100,000 | Collision Deductible: $500 | Comprehensive Deductible: $250
+
+SECTION 2 - HOMEOWNERS COVERED PERILS (HO-3)
+============================================
+- Clause 2.1 Fire & Lightning: Covers direct physical loss to the dwelling and attached structures caused by accidental fire, smoke, or lightning strike, subject to the standard $1,000 deductible.
+- Clause 2.2 Windstorm & Hail: Covers roof, siding, window, and interior water damage resulting from sudden wind-driven openings. Losses during a National Weather Service named storm are subject to the 2% Hurricane Deductible ($8,500).
+- Clause 2.3 Sudden & Accidental Water Discharge: Covers sudden bursting, rupture, or overflow of interior plumbing, HVAC condensate lines, or household appliances. Reasonable emergency mitigation expenses up to $3,000 are reimbursed prior to adjuster inspection.
+- Clause 2.4 Theft & Vandalism: Covers theft of personal property from the residence premises, subject to sub-limits: $2,500 for jewelry/watches, $3,000 for silverware, and $5,000 for electronics unless scheduled separately.
+- Clause 2.5 Falling Objects & Tree Impact: Covers structural damage caused by falling trees or branches, plus debris removal up to $1,500 per tree ($3,000 aggregate per event) if the tree damages a covered structure.
+
+SECTION 3 - HOMEOWNERS EXCLUSIONS & COVERAGE GAPS
+=================================================
+- Clause 3.1 Flood & Surface Water Exclusion: This policy does NOT cover damage caused by rising floodwaters, storm surge, tidal waves, overflowing rivers, or surface water runoff. Separate NFIP or private flood insurance is required.
+- Clause 3.2 Earth Movement Exclusion: Earthquake, sinkhole collapse, landslide, mudflow, and settling or shrinking of foundations are excluded unless an optional Sinkhole Endorsement is attached.
+- Clause 3.3 Gradual Damage, Rot & Mold: Repeated or continuous seepage or leakage occurring over 14 days or more is excluded. Mold remediation is excluded except where directly caused by a covered sudden water discharge, capped at $10,000.
+- Clause 3.4 Wear, Tear & Maintenance: Ordinary deterioration, corroded pipes, deferred roof maintenance, pest/termite infestation, and faulty workmanship are excluded.
+- Clause 3.5 Commercial & Short-Term Rental Activity: Losses arising from unapproved commercial business operations or short-term rentals exceeding 30 days per year are excluded from Coverage A, C, and E.
+- Clause 3.6 Sewer & Drain Backup: Water backing up through sewers or drains, or overflowing from a sump pump, is excluded unless the Water Backup Endorsement ($15,000 limit) is purchased.
+
+SECTION 4 - PERSONAL AUTO COVERAGE & EXCLUSIONS
+===============================================
+- Clause 4.1 Collision Coverage: Covers direct physical damage to the insured vehicle resulting from impact with another vehicle or stationary object, minus the $500 collision deductible. Rental reimbursement provides $45/day up to 30 days.
+- Clause 4.2 Comprehensive Coverage: Covers non-collision perils including theft, vandalism, falling objects, animal strikes, fire, and glass breakage, minus the $250 comprehensive deductible. Windshield chip repairs are waived to $0 deductible when repaired rather than replaced.
+- Clause 4.3 Uninsured/Underinsured Motorist (UM/UIM): Covers bodily injury up to $100,000 per person / $300,000 per accident caused by an uninsured or hit-and-run driver. Police report must be filed within 24 hours for hit-and-run claims.
+- Clause 4.4 Auto Exclusions: Excludes intentional damage, racing or speed contests, wear and tear, mechanical breakdown, and ride-share/delivery driving (e.g., Uber, DoorDash) during active commercial periods unless a TNC endorsement is added.
+
+SECTION 5 - CLAIMS REPORTING, DUTIES & FRAUD CONDITIONS
+=======================================================
+- Clause 5.1 Prompt Notice Requirement: Insured must report any loss promptly (within 30 days for property losses and 24 hours for theft or hit-and-run events). Late reporting exceeding 90 days may prejudice claim evaluation and require supplemental investigation.
+- Clause 5.2 Duty to Mitigate & Preserve Evidence: Insured must take reasonable temporary steps to prevent further damage (e.g., tarping a roof, shutting off main water valve) and retain damaged components and repair receipts for inspection.
+- Clause 5.3 Documentation Thresholds: Claims exceeding $10,000 require itemized contractor or repair shop estimates, date-stamped photographs, and a signed Sworn Statement in Proof of Loss within 60 days of request.
+- Clause 5.4 Misrepresentation & Fraud Clause: Any intentional concealment, material misrepresentation, inflated estimate, duplicate claim submission, or staged incident voids coverage for the entire claim and may be referred to the Special Investigations Unit (SIU).
+- Clause 5.5 Appraisal & Dispute Resolution: If the insurer and insured disagree on the dollar amount of a covered loss, either party may invoke written appraisal before filing litigation.

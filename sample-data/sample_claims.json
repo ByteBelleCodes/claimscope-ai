@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Sudden Kitchen Pipe Burst",
+    "policyNumber": "POL-HO-2026-1001",
+    "claimType": "HOMEOWNERS",
+    "incidentDate": "2026-12-10",
+    "estimatedAmount": 18500.0,
+    "description": "Supply line under the kitchen sink suddenly ruptured while we were out for groceries, flooding the hardwood floor and lower cabinets. Water main was shut off immediately and emergency drying fans were placed ($1,200). Photos and plumber invoice attached."
+  },
+  {
+    "title": "Hurricane Storm Surge Flooding",
+    "policyNumber": "POL-HO-2026-1001",
+    "claimType": "HOMEOWNERS",
+    "incidentDate": "2026-10-14",
+    "estimatedAmount": 42000.0,
+    "description": "Rising floodwater and storm surge from the nearby creek entered the ground floor garage and living room after heavy coastal rain, damaging drywall, electrical outlets, and stored furniture."
+  },
+  {
+    "title": "Intersection Rear-End Collision",
+    "policyNumber": "POL-HO-2026-1001",
+    "claimType": "AUTO",
+    "incidentDate": "2026-12-15",
+    "estimatedAmount": 7800.0,
+    "description": "Insured vehicle was rear-ended at a red light on Beach Blvd. Bumper, trunk lid, and rear sensors require replacement. Other driver admitted fault at scene and police report was filed same day. Requesting rental reimbursement during repair."
+  },
+  {
+    "title": "Suspicious High-Value Jewelry Theft",
+    "policyNumber": "POL-HO-2026-1001",
+    "claimType": "THEFT",
+    "incidentDate": "2026-08-20",
+    "estimatedAmount": 38500.0,
+    "description": "Cash and multiple luxury watches disappeared from unlocked bedroom drawer sometime over the past several months. No signs of forced entry, no police report filed, no receipts available, and requesting urgent expedited cash payout before leaving the country."
+  },
+  {
+    "title": "Minor Windshield Chip Repair",
+    "policyNumber": "POL-HO-2026-1001",
+    "claimType": "AUTO",
+    "incidentDate": "2026-12-18",
+    "estimatedAmount": 165.0,
+    "description": "Small gravel stone kicked up on I-95 left a quarter-sized chip on the passenger side windshield. Safelite confirmed it can be repaired without full glass replacement."
+  }
+]
