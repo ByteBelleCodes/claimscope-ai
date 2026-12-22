@@ -31,18 +31,40 @@ export const AuthPage: React.FC = () => {
 
   return (
     <div className="auth-wrapper">
-      <div className="auth-card">
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.4rem" }}>
-          <span className="brand-dot" />
-          <h1 style={{ fontSize: "1.45rem" }}>ClaimScope AI</h1>
+      <section className="auth-showcase">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3l7 3v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3z"/><path d="M8.5 12l2.2 2.2 4.8-5"/></svg>
+          </span>
+          <span>ClaimScope AI</span>
         </div>
-        <p className="muted" style={{ marginBottom: "1.25rem" }}>
-          Insurance Claims Triage &amp; Policy QA Platform
-        </p>
+        <div className="auth-story">
+          <div className="auth-kicker">Insurance intelligence</div>
+          <h1>Claims decisions, <span>made clear.</span></h1>
+          <p>Bring policy context, risk signals, and adjuster workflows into one focused workspace.</p>
+        </div>
+        <div className="auth-proof">
+          <div><strong>AI-powered</strong>Risk triage</div>
+          <div><strong>Policy aware</strong>Grounded answers</div>
+          <div><strong>Adjuster ready</strong>Clear workflows</div>
+        </div>
+      </section>
 
-        {error && <div className="alert alert-error">{error}</div>}
+      <main className="auth-panel">
+        <div className="auth-card">
+          <div className="auth-card-header">
+            <h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2>
+            <p>{mode === "login" ? "Sign in to open your ClaimScope workspace." : "Set up access for your claims workspace."}</p>
+          </div>
 
-        <form onSubmit={handleSubmit} className="form-grid">
+          <div className="auth-tabs">
+            <button type="button" className={`auth-tab ${mode === "login" ? "active" : ""}`} onClick={() => { setMode("login"); setError(null); }}>Sign in</button>
+            <button type="button" className={`auth-tab ${mode === "register" ? "active" : ""}`} onClick={() => { setMode("register"); setError(null); }}>Create account</button>
+          </div>
+
+          {error && <div className="alert alert-error">{error}</div>}
+
+          <form onSubmit={handleSubmit} className="form-grid">
           {mode === "register" && (
             <>
               <div>
@@ -89,49 +111,39 @@ export const AuthPage: React.FC = () => {
           <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? "Working..." : mode === "login" ? "Sign In" : "Create Account"}
           </button>
-        </form>
+          </form>
 
-        <div style={{ marginTop: "1rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          {mode === "login" && (
+          <>
+          <div className="demo-divider">Demo access</div>
+          <div className="demo-grid">
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ flex: 1, fontSize: "0.78rem" }}
             onClick={() => {
               setMode("login");
               setEmail("adjuster@claimscope.ai");
               setPassword("DemoPass123!");
             }}
           >
-            Demo Adjuster
+            Adjuster demo
           </button>
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ flex: 1, fontSize: "0.78rem" }}
             onClick={() => {
               setMode("login");
               setEmail("user@claimscope.ai");
               setPassword("DemoPass123!");
             }}
           >
-            Demo User
+            Policyholder demo
           </button>
+          </div>
+          </>
+          )}
         </div>
-
-        <p style={{ textAlign: "center", marginTop: "1.1rem", fontSize: "0.85rem" }} className="muted">
-          {mode === "login" ? "New here? " : "Already have an account? "}
-          <button
-            type="button"
-            style={{ background: "none", border: "none", color: "var(--primary)", fontWeight: 600, cursor: "pointer" }}
-            onClick={() => {
-              setMode(mode === "login" ? "register" : "login");
-              setError(null);
-            }}
-          >
-            {mode === "login" ? "Create an account" : "Sign in"}
-          </button>
-        </p>
-      </div>
+      </main>
     </div>
   );
 };

@@ -79,19 +79,27 @@ export const SubmitClaimPage: React.FC<SubmitClaimPageProps> = ({ onSubmitted })
   };
 
   return (
-    <div className="card">
-      <h2 style={{ marginBottom: "0.25rem" }}>Submit a New Insurance Claim</h2>
-      <p className="muted" style={{ marginBottom: "1rem" }}>
-        Claims are persisted in PostgreSQL with an idempotency key and dispatched asynchronously to the AI triage service.
-      </p>
+    <div>
+      <div className="page-header">
+        <div>
+          <div className="eyebrow">New claim</div>
+          <h1>Submit a claim</h1>
+          <p className="muted">Add incident details for automated policy and risk triage.</p>
+        </div>
+      </div>
+      <div className="card">
+      <div className="panel-heading">
+        <h3>Claim details</h3>
+        <p className="muted">Start from a scenario or enter a new loss report.</p>
+      </div>
 
-      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "18px" }}>
         {DEMO_PRESETS.map((preset) => (
           <button
             key={preset.label}
             type="button"
             className="btn btn-secondary"
-            style={{ fontSize: "0.8rem" }}
+            style={{ fontSize: "11.5px" }}
             onClick={() => {
               setClaimType(preset.claimType);
               setIncidentDate(preset.incidentDate);
@@ -171,6 +179,7 @@ export const SubmitClaimPage: React.FC<SubmitClaimPageProps> = ({ onSubmitted })
           </button>
         </div>
       </form>
+      </div>
     </div>
   );
 };

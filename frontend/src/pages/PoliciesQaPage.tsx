@@ -83,12 +83,20 @@ export const PoliciesQaPage: React.FC = () => {
   };
 
   return (
-    <div className="two-col">
-      <div className="card">
-        <h3 style={{ marginBottom: "0.35rem" }}>Upload Policy Document</h3>
-        <p className="muted" style={{ marginBottom: "1rem" }}>
-          Upload a PDF or TXT policy to chunk and index in the FastAPI RAG service.
-        </p>
+    <div>
+      <div className="page-header">
+        <div>
+          <div className="eyebrow">Knowledge base</div>
+          <h1>Policies &amp; QA</h1>
+          <p className="muted">Upload policy documents and ask grounded coverage questions.</p>
+        </div>
+      </div>
+      <div className="two-col">
+      <div className="card policy-panel">
+        <div className="panel-heading">
+          <h3>Policy library</h3>
+          <p className="muted">Upload and index a PDF or TXT document.</p>
+        </div>
 
         {uploadMsg && <div className="alert alert-success">{uploadMsg}</div>}
         {error && <div className="alert alert-error">{error}</div>}
@@ -135,40 +143,39 @@ export const PoliciesQaPage: React.FC = () => {
           </button>
         </form>
 
-        <hr style={{ margin: "1.25rem 0", border: "none", borderTop: "1px solid var(--border)" }} />
-        <h4 style={{ marginBottom: "0.6rem" }}>Indexed Policies ({policies.length})</h4>
-        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+        <hr className="section-divider" />
+        <h4 style={{ marginBottom: "10px", fontSize: "12.5px" }}>Indexed policies ({policies.length})</h4>
+        <div className="policy-list">
           {policies.map((p) => (
-            <div
+            <button
               key={p.id}
-              style={{
-                padding: "0.65rem 0.8rem",
-                border: `1px solid ${selectedPolicy === p.policyNumber ? "var(--primary)" : "var(--border)"}`,
-                borderRadius: "8px",
-                cursor: "pointer",
-                background: selectedPolicy === p.policyNumber ? "#eff6ff" : "#fff",
-              }}
+              type="button"
+              className={`policy-item ${selectedPolicy === p.policyNumber ? "active" : ""}`}
               onClick={() => setSelectedPolicy(p.policyNumber)}
             >
-              <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{p.policyNumber}</div>
-              <div className="muted" style={{ fontSize: "0.78rem" }}>
+              <div className="policy-item-name">{p.policyNumber}</div>
+              <div className="policy-item-meta">
                 {p.policyholderName} &bull; {p.filename} &bull; {p.chunkCount} chunks
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="card" style={{ display: "flex", flexDirection: "column" }}>
-        <h3 style={{ marginBottom: "0.35rem" }}>Policy QA Assistant (RAG)</h3>
-        <p className="muted" style={{ marginBottom: "0.85rem" }}>
-          Active Policy: <strong>{selectedPolicy}</strong>
-        </p>
+      <div className="card qa-panel">
+        <div className="qa-header">
+          <h3>Policy assistant</h3>
+          <p className="muted">Active policy: <strong>{selectedPolicy}</strong></p>
+        </div>
 
         <div className="chat-history">
           {chat.length === 0 && (
-            <div className="muted" style={{ padding: "0.75rem 0" }}>
-              Try asking: &ldquo;Is flood damage covered?&rdquo;, &ldquo;What is the deductible for windshield chip repair?&rdquo;, or &ldquo;What is the jewelry theft sub-limit?&rdquo;
+            <div className="chat-empty">
+              <div className="chat-empty-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+              </div>
+              <h4>Ask about this policy</h4>
+              <p>Try “Is flood damage covered?” or “What is the deductible for windshield repair?”</p>
             </div>
           )}
           {chat.map((msg, idx) => (
@@ -191,7 +198,7 @@ export const PoliciesQaPage: React.FC = () => {
           {asking && <div className="chat-bubble chat-ai muted">Searching policy clauses...</div>}
         </div>
 
-        <form onSubmit={handleAsk} style={{ display: "flex", gap: "0.5rem", marginTop: "auto" }}>
+        <form onSubmit={handleAsk} className="chat-form">
           <input
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
@@ -204,6 +211,7 @@ export const PoliciesQaPage: React.FC = () => {
           </button>
         </form>
       </div>
+    </div>
     </div>
   );
 };
