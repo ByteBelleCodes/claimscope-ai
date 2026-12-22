@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: claimscope-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-claimscope}
+      POSTGRES_USER: ${POSTGRES_USER:-claimscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-claimscope}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-claimscope} -d ${POSTGRES_DB:-claimscope}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: claimscope-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: claimscope-ai-service
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      OCI_GENAI_ENDPOINT: ${OCI_GENAI_ENDPOINT:-}
+      OCI_GENAI_API_KEY: ${OCI_GENAI_API_KEY:-}
+      OCI_GENAI_MODEL: ${OCI_GENAI_MODEL:-cohere.command-r-plus}
+      ENABLE_RABBIT_WORKER: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "8000:8000"
+    volumes:
+      - policy_index_data:/app/data/policies
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  backend-spring:
+    build:
+      context: ./backend-spring
+      dockerfile: Dockerfile
+    container_name: claimscope-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-claimscope}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-claimscope}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-claimscope}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+      RABBITMQ_ENABLED: "true"
+      AI_SERVICE_URL: http://ai-service:8000
+      JWT_SECRET: ${JWT_SECRET:-ClaimScopeSuperSecretSigningKeyForLocalDevOnlyChangeInProd2026!}
+      CORS_ALLOWED_ORIGINS: http://localhost,http://localhost:5173,http://localhost:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: claimscope-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-spring
+
+volumes:
+  postgres_data:
+  policy_index_data:
