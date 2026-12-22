@@ -1,5 +1,7 @@
 # ClaimScope AI — Insurance Claims Triage & Policy QA Platform
 
+[[https://github.com/ByteBelleCodes/claimscope-ai/actions/workflows/ci.yml/badge.svg]](https://github.com/ByteBelleCodes/claimscope-ai/actions/workflows/ci.yml)
+
 An end-to-end, microservices-based **Property & Casualty (P&C) Insurance Claims Triage and Policy QA Platform** built with **Java 21 / Spring Boot 3**, **Python 3.11 / FastAPI**, **Hybrid RAG**, **RabbitMQ**, **PostgreSQL**, **React / TypeScript**, and **Docker**.
 
 ClaimScope AI lets policyholders upload insurance policies, ask natural-language coverage questions backed by clause citations, and submit claims that are asynchronously evaluated for **severity**, **fraud risk**, **coverage gaps**, and **recommended adjuster actions**.
@@ -100,20 +102,12 @@ cd backend-spring && mvn -B verify
 cd frontend && npm install && npm run build
 ```
 
-## Push to GitHub (`github.com/ByteBelleCodes`)
+## Future Improvements
 
-```bash
-# 1. Initialize repository
-cd claimscope-ai
-git init -b main
-git add .
-git commit -m "feat: initial end-to-end ClaimScope AI claims triage & policy QA platform"
+- Persist policy chunk embeddings in `pgvector` for semantic retrieval alongside BM25.
+- Add OpenTelemetry distributed tracing across Spring Boot, RabbitMQ, and FastAPI.
+- Add rate limiting (Bucket4j/Redis) on public auth and QA endpoints.
 
-# 2. Create repo on GitHub named 'claimscope-ai' under ByteBelleCodes, then push
-git remote add origin https://github.com/ByteBelleCodes/claimscope-ai.git
-git push -u origin main
-```
+## License
 
----
-
-*Built as a full-stack portfolio showcase demonstrating distributed Java/Spring Boot microservices, asynchronous messaging, PostgreSQL schema evolution, Python/FastAPI AI workflows, and responsive React/TypeScript engineering.*
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
