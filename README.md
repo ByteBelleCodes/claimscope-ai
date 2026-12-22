@@ -37,23 +37,23 @@
 <table>
   <tr>
     <td colspan="2" align="center">
-      <img src="/workspaces/claimscope-ai/docs/screenshot/dashboard.png" width="100%" />
+      <img src="docs/screenshot/dashboard.png" width="100%" />
       <br /><sub><b>Adjuster Triage Queue</b> — Live KPI overview, severity & fraud-risk meters, and AI triage summaries</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="/workspaces/claimscope-ai/docs/screenshot/loginpage.png" alt="Split-Screen Sign In" width="100%" />
+      <img src="docs/screenshot/loginpage.png" alt="Split-Screen Sign In" width="100%" />
       <br /><sub><b>Role-Based Auth</b> — Stateless JWT login with one-click Adjuster & Policyholder demos</sub>
     </td>
     <td width="50%" align="center">
-      <img src="/workspaces/claimscope-ai/docs/screenshot/submitclaim.png" alt="Submit a New Claim" width="100%" />
+      <img src="docs/screenshot/submitclaim.png" alt="Submit a New Claim" width="100%" />
       <br /><sub><b>Claim Submission</b> — Preset scenarios, idempotent submission, and async AI dispatch</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="/workspaces/claimscope-ai/docs/screenshot/policiesqa.png" alt="Policies and RAG QA Assistant" width="100%" />
+      <img src="docs/screenshot/policiesqa.png" alt="Policies and RAG QA Assistant" width="100%" />
       <br /><sub><b>Policy Library & RAG Assistant</b> — PDF ingestion, chunking, and citation-backed coverage Q&amp;A</sub>
     </td>
   </tr>
